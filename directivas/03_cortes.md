@@ -4,7 +4,7 @@
 
 1. Silencios:
    ```bash
-   .venv/bin/python ejecucion/detectar_silencios.py <slug>   # --ruido -35 --minimo 0.8
+   .venv/bin/python -m ejecucion silencios <slug>   # --ruido -35 --minimo 0.8
    ```
 2. **Tu juicio:** lee `transcripcion.txt` completa y escribe `trabajo/<slug>/descartes.json`:
    ```json
@@ -13,7 +13,7 @@
    Si no hay nada que quitar, escribe `[]`.
 3. Plan:
    ```bash
-   .venv/bin/python ejecucion/plan_cortes.py <slug>          # --margen 0.15
+   .venv/bin/python -m ejecucion cortes <slug>          # --margen 0.15
    ```
 
 ## Criterio

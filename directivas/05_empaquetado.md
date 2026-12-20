@@ -7,8 +7,10 @@
 3. **Capítulos** `mm:ss título`, el primero en `00:00`, mínimo 3, separados 10 s o más.
 4. **1 borrador de post de LinkedIn.**
 
-Los capítulos usan tiempos del **video final**, no del original: resta lo quitado antes de cada punto
-según `cortes.json`.
+Los capítulos usan tiempos del **video final**, no del original. Conviértelos con:
+```bash
+.venv/bin/python -m ejecucion tiempo <slug> 95.2 310.0
+```
 
 No inventes cifras ni resultados que no estén en la transcripción. Cuida datos de clientes.
 

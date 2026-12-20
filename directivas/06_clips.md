@@ -5,7 +5,7 @@ Elige 2 o 3 momentos de `transcripcion.txt` y escribe `trabajo/<slug>/clips.json
 [{"inicio": 95.2, "fin": 141.0, "nombre": "39-por-ciento-cero-citas"}]
 ```
 ```bash
-.venv/bin/python ejecucion/clips.py <slug>
+.venv/bin/python -m ejecucion clips <slug>
 ```
 Corre en Modal; `--local` para hacerlo aquí.
 **Salida:** `clips/<nombre>.mp4`, 1080x1920, recorte centrado. Menos de 60 s cada uno.

@@ -1,8 +1,8 @@
 # 02 · Transcripción
 
 ```bash
-.venv/bin/python ejecucion/transcribir.py <slug>            # Modal, large-v3
-.venv/bin/python ejecucion/transcribir.py <slug> --local    # esta máquina, small
+.venv/bin/python -m ejecucion transcripcion <slug>            # Modal, large-v3
+.venv/bin/python -m ejecucion transcripcion <slug> --local    # esta máquina, small
 ```
 **Salida:** `transcripcion.json` (segmentos y palabras con tiempos) y `transcripcion.txt` (para leer).
 
