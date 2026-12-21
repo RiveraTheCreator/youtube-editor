@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- CabinaEdits · tarjeta vertical (1080x920) para el panel superior de un Short. Marco de herk-edit-kit (MIT). -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; }
+      #v-lista { position: absolute; inset: 0; width: 1080px; height: 920px; background: var(--canvas); color: var(--white);
+            font-family: var(--font-display); overflow: hidden; }
+      #v-lista .bloom { position: absolute; inset: 0; background: var(--bloom-bottom); }
+      #v-lista .grid { position: absolute; inset: 0; background-image: var(--dot); background-size: var(--dot-size); opacity: .32;
+            -webkit-mask-image: radial-gradient(120% 110% at 50% 55%, #000 25%, transparent 72%); mask-image: radial-gradient(120% 110% at 50% 55%, #000 25%, transparent 72%); }
+      #v-lista .vig { position: absolute; inset: 0; background: var(--vignette); pointer-events: none; z-index: 8; }
+      #v-lista .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 56px; z-index: 4; text-align: center; }
+
+      #v-lista .tit { font-weight: 800; font-size: 60px; line-height: 1.05; margin-bottom: 34px; text-shadow: var(--textglow); }
+      #v-lista .fila { display: flex; align-items: center; gap: 28px; width: 100%; padding: 24px 32px; margin-bottom: 18px; border-radius: 22px;
+                  background: rgba(255,255,255,.05); border: 2px solid rgba(var(--accent-rgb), .35); box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+      #v-lista .tilde { flex: 0 0 56px; height: 56px; border-radius: 50%; border: 4px solid var(--accent); display: grid; place-items: center; }
+      #v-lista .tilde i { display: block; width: 14px; height: 28px; border: solid var(--accent); border-width: 0 6px 6px 0; transform: rotate(45deg) translate(-2px, -3px); }
+      #v-lista .txt { font-weight: 800; font-size: 58px; line-height: 1; text-align: left; }
+
+    </style>
+  </head>
+  <body>
+    <div id="v-lista" data-composition-id="v-lista" data-start="0" data-width="1080" data-height="920">
+      <div class="bloom"></div><div class="grid"></div>
+      <div class="centro" style="padding: 0 64px;">
+        <div class="tit" data-slot="titulo">Ser inevitable es tener…</div>
+        <div class="fila"><div class="tilde"><i></i></div><div class="txt" data-slot="i1">Tracción</div></div>
+        <div class="fila"><div class="tilde"><i></i></div><div class="txt" data-slot="i2">Ventas</div></div>
+        <div class="fila"><div class="tilde"><i></i></div><div class="txt" data-slot="i3">Rentabilidad</div></div>
+        <div class="fila"><div class="tilde"><i></i></div><div class="txt" data-slot="i4">Lifetime value</div></div>
+        <span data-slot="cues" hidden>0.8,1.6,2.8,4.6</span>
+      </div>
+      <div class="vig"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const P = "#v-lista";
+      const cues = document.querySelector(P + ' [data-slot="cues"]').textContent.split(",").map(Number);
+      tl.from(P + " .bloom", { autoAlpha: 0, duration: .8, ease: "expo.out" }, 0);
+      tl.from(P + " .tit", { autoAlpha: 0, y: -24, duration: .45, ease: "power3.out" }, 0.05);
+      document.querySelectorAll(P + " .fila").forEach((el, i) => {
+        const t = Math.max(0.3, (cues[i] ?? 1 + i) - .15);
+        tl.from(el, { autoAlpha: 0, x: -90, scale: .96, duration: .45, ease: "back.out(1.6)" }, t);
+        tl.from(el.querySelector(".tilde"), { scale: 0, rotation: -90, duration: .4, ease: "back.out(2.4)" }, t + .12);
+        tl.to(el, { borderColor: "rgba(var(--accent-rgb), .95)", boxShadow: "0 0 38px rgba(var(--accent-rgb), .45)", duration: .25, yoyo: true, repeat: 1 }, t + .3);
+      });
+      tl.set({}, {}, 8);
+      window.__timelines["v-lista"] = tl;
+    </script>
+  </body>
+</html>

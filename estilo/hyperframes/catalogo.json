@@ -1,0 +1,337 @@
+[
+ {
+  "id": "hf:section.question",
+  "nombre": "Gancho: pregunta",
+  "tier": "tier1",
+  "proposito": "section",
+  "archivo": "section-question.html",
+  "slots": [
+   "headline",
+   "kicker"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:section.kinetic",
+  "nombre": "Gancho: frase cinética",
+  "tier": "tier1",
+  "proposito": "section",
+  "archivo": "section-kinetic.html",
+  "slots": [
+   "headline"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:section.numeral",
+  "nombre": "Sección numerada",
+  "tier": "tier1",
+  "proposito": "section",
+  "archivo": "section-numeral.html",
+  "slots": [
+   "kicker",
+   "headline"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:section.chaptercard",
+  "nombre": "Tarjeta de capítulo",
+  "tier": "tier1",
+  "proposito": "section",
+  "archivo": "section-chaptercard.html",
+  "slots": [
+   "chapter",
+   "headline"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:stat.bigpercent",
+  "nombre": "Cifra grande %",
+  "tier": "tier1",
+  "proposito": "stat",
+  "archivo": "stat-bigpercent.html",
+  "slots": [
+   "kicker",
+   "stat",
+   "label",
+   "source"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:stat.counterpill",
+  "nombre": "Contador",
+  "tier": "tier1",
+  "proposito": "stat",
+  "archivo": "stat-counterpill.html",
+  "slots": [
+   "kicker",
+   "stat",
+   "label",
+   "source"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:stat.beforeafter",
+  "nombre": "Antes y después (cifra)",
+  "tier": "tier1",
+  "proposito": "stat",
+  "archivo": "stat-beforeafter.html",
+  "slots": [
+   "kicker",
+   "before",
+   "after",
+   "label",
+   "source"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:overview.beforeafter",
+  "nombre": "Antes y después",
+  "tier": "tier1",
+  "proposito": "overview",
+  "archivo": "overview-beforeafter.html",
+  "slots": [
+   "title",
+   "before_h",
+   "before_b",
+   "after_h",
+   "after_b"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:overview.checklist",
+  "nombre": "Lista de verificación",
+  "tier": "tier1",
+  "proposito": "overview",
+  "archivo": "overview-checklist.html",
+  "slots": [
+   "title",
+   "i1",
+   "i2",
+   "i3",
+   "i4"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:overview.flow",
+  "nombre": "Flujo",
+  "tier": "tier1",
+  "proposito": "overview",
+  "archivo": "overview-flow.html",
+  "slots": [
+   "title",
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:overview.funnel",
+  "nombre": "Embudo",
+  "tier": "tier1",
+  "proposito": "overview",
+  "archivo": "overview-funnel.html",
+  "slots": [
+   "title",
+   "f1_label",
+   "f1_pct",
+   "f2_label",
+   "f2_pct",
+   "f3_label",
+   "f3_pct",
+   "f4_label",
+   "f4_pct"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:section.quoteopen",
+  "nombre": "Cita de apertura",
+  "tier": "tier1",
+  "proposito": "section",
+  "archivo": "section-quoteopen.html",
+  "slots": [
+   "headline",
+   "kicker"
+  ],
+  "duracion": {
+   "min": 6,
+   "max": 8
+  },
+  "alfa": false
+ },
+ {
+  "id": "hf:lower-third.chip",
+  "nombre": "Tercio: chip",
+  "tier": "tier2",
+  "proposito": "lower-third",
+  "archivo": "lower-third-chip.html",
+  "slots": [
+   "name",
+   "role"
+  ],
+  "duracion": {
+   "min": 4,
+   "max": 10
+  },
+  "alfa": true
+ },
+ {
+  "id": "hf:label.badge",
+  "nombre": "Etiqueta: insignia",
+  "tier": "tier2",
+  "proposito": "label",
+  "archivo": "label-badge.html",
+  "slots": [
+   "term",
+   "detail"
+  ],
+  "duracion": {
+   "min": 4,
+   "max": 10
+  },
+  "alfa": true
+ },
+ {
+  "id": "hf:label.checkmark",
+  "nombre": "Etiqueta: check",
+  "tier": "tier2",
+  "proposito": "label",
+  "archivo": "label-checkmark.html",
+  "slots": [
+   "term",
+   "detail"
+  ],
+  "duracion": {
+   "min": 4,
+   "max": 10
+  },
+  "alfa": true
+ },
+ {
+  "id": "hf:label.counter",
+  "nombre": "Etiqueta: contador",
+  "tier": "tier2",
+  "proposito": "label",
+  "archivo": "label-counter.html",
+  "slots": [
+   "term",
+   "detail"
+  ],
+  "duracion": {
+   "min": 4,
+   "max": 10
+  },
+  "alfa": true
+ },
+ {
+  "id": "hf:v.gancho",
+  "nombre": "Vertical · gancho de palabra",
+  "tier": "tier1",
+  "proposito": "section",
+  "archivo": "v-gancho.html",
+  "slots": [
+   "pre",
+   "palabra"
+  ],
+  "duracion": {
+   "min": 2,
+   "max": 8
+  },
+  "alfa": false,
+  "formato": "vertical"
+ },
+ {
+  "id": "hf:v.lista",
+  "nombre": "Vertical · lista con cues",
+  "tier": "tier1",
+  "proposito": "overview",
+  "archivo": "v-lista.html",
+  "slots": [
+   "titulo",
+   "i1",
+   "i2",
+   "i3",
+   "i4",
+   "cues"
+  ],
+  "duracion": {
+   "min": 4,
+   "max": 8
+  },
+  "alfa": false,
+  "formato": "vertical"
+ },
+ {
+  "id": "hf:v.cita",
+  "nombre": "Vertical · cita grande",
+  "tier": "tier1",
+  "proposito": "section",
+  "archivo": "v-cita.html",
+  "slots": [
+   "l1",
+   "l2",
+   "l3",
+   "fuente"
+  ],
+  "duracion": {
+   "min": 3,
+   "max": 8
+  },
+  "alfa": false,
+  "formato": "vertical"
+ }
+]

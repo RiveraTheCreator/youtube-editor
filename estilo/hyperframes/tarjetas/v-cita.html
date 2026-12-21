@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- CabinaEdits · tarjeta vertical (1080x920) para el panel superior de un Short. Marco de herk-edit-kit (MIT). -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; }
+      #v-cita { position: absolute; inset: 0; width: 1080px; height: 920px; background: var(--canvas); color: var(--white);
+            font-family: var(--font-display); overflow: hidden; }
+      #v-cita .bloom { position: absolute; inset: 0; background: var(--bloom-bottom); }
+      #v-cita .grid { position: absolute; inset: 0; background-image: var(--dot); background-size: var(--dot-size); opacity: .32;
+            -webkit-mask-image: radial-gradient(120% 110% at 50% 55%, #000 25%, transparent 72%); mask-image: radial-gradient(120% 110% at 50% 55%, #000 25%, transparent 72%); }
+      #v-cita .vig { position: absolute; inset: 0; background: var(--vignette); pointer-events: none; z-index: 8; }
+      #v-cita .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 56px; z-index: 4; text-align: center; }
+
+      #v-cita .marca { position: absolute; left: 50%; top: 40%; transform: translate(-54%, -56%); font-weight: 800; font-size: 760px; line-height: 1; z-index: 2;
+                   background: radial-gradient(circle at 40% 40%, rgba(var(--accent-rgb), .8) 0%, rgba(var(--accent-rgb), .3) 40%, transparent 80%);
+                   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 60px rgba(var(--accent-rgb), .5)); }
+      #v-cita .l1 { font-weight: 800; font-size: 132px; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; color: var(--accent); text-shadow: var(--textglow-accent); }
+      #v-cita .l2, #v-cita .l3 { font-weight: 800; font-size: 84px; line-height: 1.08; text-shadow: var(--textglow); }
+      #v-cita .fuente { margin-top: 34px; font-family: var(--font-body); font-weight: 600; font-size: 32px; letter-spacing: .16em; text-transform: uppercase; color: var(--text-dim); }
+
+    </style>
+  </head>
+  <body>
+    <div id="v-cita" data-composition-id="v-cita" data-start="0" data-width="1080" data-height="920">
+      <div class="bloom"></div><div class="grid"></div>
+      <div class="marca">&ldquo;</div>
+      <div class="centro">
+        <div class="l1" data-slot="l1">Imposible</div>
+        <div class="l2" data-slot="l2">que te digan</div>
+        <div class="l3" data-slot="l3">que no</div>
+        <div class="fuente" data-slot="fuente">El objetivo</div>
+      </div>
+      <div class="vig"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const P = "#v-cita";
+      tl.from(P + " .bloom", { autoAlpha: 0, duration: .8, ease: "expo.out" }, 0);
+      tl.from(P + " .marca", { autoAlpha: 0, scale: .55, filter: "blur(40px)", duration: 1.1, ease: "expo.out" }, 0.05);
+      tl.from(P + " .l1", { autoAlpha: 0, scale: 1.4, filter: "blur(18px)", duration: .5, ease: "expo.out" }, 0.2);
+      tl.from(P + " .l2", { autoAlpha: 0, y: 28, duration: .45, ease: "power4.out" }, 0.75);
+      tl.from(P + " .l3", { autoAlpha: 0, y: 28, duration: .45, ease: "power4.out" }, 1.15);
+      tl.from(P + " .fuente", { autoAlpha: 0, duration: .5 }, 1.6);
+      tl.to(P + " .marca", { opacity: .6, scale: 1.04, duration: 1.6, ease: "sine.inOut", repeat: 1, yoyo: true }, 1.6);
+      tl.set({}, {}, 8);
+      window.__timelines["v-cita"] = tl;
+    </script>
+  </body>
+</html>

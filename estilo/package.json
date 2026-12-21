@@ -1,0 +1,28 @@
+{
+  "name": "estilo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "galeria": "vite",
+    "build": "tsc --noEmit && vite build",
+    "encender": "sh encender.sh",
+    "planificador": "esbuild planificador.ts --bundle --platform=node --format=cjs --outfile=.planificador.cjs --log-level=error && node .planificador.cjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/player": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

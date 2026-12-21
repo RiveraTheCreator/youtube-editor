@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- CabinaEdits · tarjeta vertical (1080x920) para el panel superior de un Short. Marco de herk-edit-kit (MIT). -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../tokens.css" />
+    <style>
+      html, body { margin: 0; }
+      #v-gancho { position: absolute; inset: 0; width: 1080px; height: 920px; background: var(--canvas); color: var(--white);
+            font-family: var(--font-display); overflow: hidden; }
+      #v-gancho .bloom { position: absolute; inset: 0; background: var(--bloom-bottom); }
+      #v-gancho .grid { position: absolute; inset: 0; background-image: var(--dot); background-size: var(--dot-size); opacity: .32;
+            -webkit-mask-image: radial-gradient(120% 110% at 50% 55%, #000 25%, transparent 72%); mask-image: radial-gradient(120% 110% at 50% 55%, #000 25%, transparent 72%); }
+      #v-gancho .vig { position: absolute; inset: 0; background: var(--vignette); pointer-events: none; z-index: 8; }
+      #v-gancho .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 56px; z-index: 4; text-align: center; }
+
+      #v-gancho .pre { font-family: var(--font-body); font-weight: 600; font-size: 40px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 26px; }
+      #v-gancho .palabra { display: inline-block; white-space: nowrap; font-weight: 800; font-size: 156px; line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; color: var(--white); text-shadow: var(--textglow); }
+      #v-gancho .linea { height: 8px; width: 760px; margin-top: 34px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 34px rgba(var(--accent-rgb), .8); transform-origin: 0 50%; }
+
+    </style>
+  </head>
+  <body>
+    <div id="v-gancho" data-composition-id="v-gancho" data-start="0" data-width="1080" data-height="920">
+      <div class="bloom"></div><div class="grid"></div>
+      <div class="centro">
+        <div class="pre" data-slot="pre">Para bajar capital requieres ser</div>
+        <div class="palabra" data-slot="palabra">Inevitable</div>
+        <div class="linea"></div>
+      </div>
+      <div class="vig"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const P = "#v-gancho";
+      tl.from(P + " .bloom", { autoAlpha: 0, scale: .85, transformOrigin: "50% 120%", duration: .8, ease: "expo.out" }, 0);
+      tl.from(P + " .pre", { autoAlpha: 0, y: 18, duration: .4, ease: "power3.out" }, 0.05);
+      // La palabra clave se encoge si no cabe en el ancho útil (p. ej. «AGRADECIDO»).
+      const ajustar = () => { const el = document.querySelector(P + " .palabra"); if (!el) return; el.style.fontSize = "156px";
+        const w = el.offsetWidth; if (w > 900) el.style.fontSize = Math.floor(156 * 900 / w) + "px"; };
+      ajustar(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+      tl.from(P + " .palabra", { autoAlpha: 0, scale: 1.7, filter: "blur(26px)", duration: .55, ease: "expo.out" }, 0.25);
+      tl.from(P + " .linea", { scaleX: 0, duration: .6, ease: "power4.out" }, 0.6);
+      tl.to(P + " .palabra", { textShadow: "0 0 60px rgba(var(--accent-rgb), .9)", duration: .5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.9);
+      tl.set({}, {}, 8);
+      window.__timelines["v-gancho"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "paleta": "oceano",
+  "fuentes": "newsreader",
+  "fondo": "degradado",
+  "tarjeta": "elevada",
+  "movimiento": "suave",
+  "recuadroCara": true,
+  "categorias": [
+    "titulo",
+    "tablero",
+    "cita",
+    "tercio",
+    "cifra",
+    "barras",
+    "linea",
+    "dona",
+    "pasos",
+    "arbol",
+    "ciclo",
+    "tiempo",
+    "captura",
+    "plano"
+  ]
+}
