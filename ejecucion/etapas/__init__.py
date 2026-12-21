@@ -2,7 +2,7 @@
 
 Cada etapa lee y escribe archivos en trabajo/<slug>/; no sabe dónde corre lo pesado.
 """
-from . import cortes, ingesta, limpieza, render, silencios, transcripcion, clips, estado, tiempo
+from . import bitacora, cortes, graficos, ingesta, limpieza, render, silencios, transcripcion, clips, estado, tiempo, short
 
 TODAS = {
     "ingesta": ingesta,
@@ -10,8 +10,11 @@ TODAS = {
     "silencios": silencios,
     "cortes": cortes,
     "render": render,
+    "graficos": graficos,
     "clips": clips,
+    "short": short,
     "tiempo": tiempo,
     "estado": estado,
+    "bitacora": bitacora,
     "limpieza": limpieza,
 }

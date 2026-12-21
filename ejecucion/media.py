@@ -2,8 +2,10 @@
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
+from . import config, progreso
 from .config import X264, ErrorPipeline
 
 
@@ -28,6 +30,22 @@ def ffmpeg(*args):
     if r.returncode != 0:
         raise ErrorPipeline("ffmpeg falló:\n" + r.stderr[-2000:])
     return r.stderr
+
+
+def ffmpeg_con_progreso(args, total):
+    """Como ffmpeg(), pero informa el avance (0 a 1) según el tiempo de salida procesado."""
+    with tempfile.TemporaryFile(mode="w+", errors="replace") as err:
+        p = subprocess.Popen([ffmpeg_bin(), "-hide_banner", "-nostdin", "-nostats", "-progress", "pipe:1", *map(str, args)],
+                             stdout=subprocess.PIPE, stderr=err, text=True)
+        for linea in p.stdout:
+            if linea.startswith("out_time_us="):
+                try:
+                    progreso.avance(int(linea.split("=")[1]) / 1e6 / total)
+                except ValueError:
+                    pass
+        if p.wait() != 0:
+            err.seek(0)
+            raise ErrorPipeline("ffmpeg falló:\n" + err.read()[-2000:])
 
 
 def _info(ruta):
@@ -99,6 +117,7 @@ def unir(entrada, tramos, salida, tmp, filtro=None):
         ffmpeg("-y", "-ss", f"{ini:.3f}", "-t", f"{fin - ini:.3f}", "-i", entrada, *vf,
                *X264, "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", parte)
         partes.append(parte)
+        progreso.avance((i + 1) / len(tramos))
     lista = tmp / "lista.txt"
     _lista_concat(lista, partes)
     ffmpeg("-y", "-f", "concat", "-safe", "0", "-i", lista,
@@ -141,3 +160,37 @@ def recortar_silencios(silencios, margen):
 def a_tiempo_final(t, tramos):
     """Dónde cae el segundo `t` del original en el video ya cortado."""
     return sum(max(0.0, min(t, fin) - ini) for ini, fin in tramos)
+
+
+def superponer_graficos(base, items, salida, cara_centro=None):
+    """Pone cada gráfico sobre `base` en su instante. items: [(archivo, t0, t1, con_alfa)] en segundos del video final.
+
+    Los planos opacos tapan el cuadro y recortan tu cara de la propia base dentro del recuadro.
+    Los gráficos con transparencia solo se superponen.
+    """
+    tam = next(p[2] for p in formato(base) if p[0] == "Video")
+    ancho, alto = (int(v) for v in tam.split("x"))
+    c = config.CARA
+    cw, ch = round(c["w"] * ancho) // 2 * 2, round(c["h"] * alto) // 2 * 2
+    cx, cy = round(c["x"] * ancho), round(c["y"] * alto)
+    opacos = sum(1 for it in items if not it[3])
+    etiquetas = ["b"] + [f"c{i}" for i in range(opacos)]
+    f = [f"[0:v]split={len(etiquetas)}" + "".join(f"[{e}]" for e in etiquetas)] if opacos else ["[0:v]null[b]"]
+    actual, usados = "b", 0
+    for i, (_, t0, t1, alfa) in enumerate(items):
+        habilitar = f"enable='between(t,{t0:.3f},{t1:.3f})'"
+        f.append(f"[{i + 1}:v]setpts=PTS-STARTPTS+{t0:.3f}/TB,scale={ancho}:{alto},format={'yuva444p' if alfa else 'yuv420p'}[g{i}]")
+        f.append(f"[{actual}][g{i}]overlay=0:0:eof_action=pass:format=auto:{habilitar}[o{i}]")
+        actual = f"o{i}"
+        if not alfa:
+            # recorte de la cara: 65 % del alto, con la proporción del recuadro, centrado en CARA_CENTRO
+            f.append(f"[c{usados}]crop=w='ih*0.65*{cw}/{ch}':h='ih*0.65':x='(iw-ow)*{config.CARA_CENTRO if cara_centro is None else cara_centro}':y='ih*0.04',"
+                     f"scale={cw}:{ch}[f{i}]")
+            f.append(f"[{actual}][f{i}]overlay={cx}:{cy}:{habilitar}[p{i}]")
+            actual, usados = f"p{i}", usados + 1
+    entradas = ["-i", base]
+    for it in items:
+        entradas += ["-i", it[0]]
+    progreso.fase("Componiendo el video con los gráficos", 0.0)
+    ffmpeg_con_progreso(["-y", *entradas, "-filter_complex", ";".join(f), "-map", f"[{actual}]", "-map", "0:a?",
+                         *X264, "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", salida], duracion(base))

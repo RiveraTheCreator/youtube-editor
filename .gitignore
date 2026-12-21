@@ -2,6 +2,24 @@
 __pycache__/
 .env
 entrada/*
+# grabaciones de OBS (INTRO.mp4, CONTENIDO.mp4): pesan cientos de MB y son del canal
+videos/*
+!videos/.gitkeep
 trabajo/*
 !entrada/.gitkeep
 !trabajo/.gitkeep
+
+# referencia de estilo: fotogramas y descargas de terceros, solo locales
+referencia/*
+!referencia/analisis.md
+estilo/node_modules/
+estilo/out/
+estilo/dist/
+referencia/descarga2/
+referencia/descarga3/
+# material de un curso de terceros (marcos de títulos): solo local
+directivas/marcos/
+musica/
+referencia/descarga4/
+estilo/.planificador.cjs
+estilo/.logs/

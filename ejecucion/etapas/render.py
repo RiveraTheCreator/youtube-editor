@@ -12,8 +12,8 @@ def ejecutar(a):
     t = Trabajo(a.slug)
     tramos = [(x["inicio"], x["fin"]) for x in t.leer("cortes.json")]
     if t.ruta("graficos.json").exists():
-        contratos.cargar(t, "graficos.json")
-        print("AVISO: graficos.json es válido, pero los gráficos todavía no se renderizan.")
+        contratos.cargar(t, "graficos.json")  # falla ahora, no después, si está mal
+        print("Hay graficos.json: al terminar corre la etapa 'graficos' para ponerlos.")
     salida = t.ruta("final.mp4")
     ejecutor = ejecutores.elegir(a.local)
     ejecutor.renderizar(a.slug, t.original, [(salida, tramos)])

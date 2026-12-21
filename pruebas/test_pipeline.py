@@ -68,8 +68,7 @@ class Comandos(unittest.TestCase):
         self.correr("render", "prueba")
         self.assertAlmostEqual(media.duracion(self.d / "final.mp4"), 5.3, delta=0.3)
         (self.d / "clips.json").write_text(json.dumps([{"inicio": 0, "fin": 7, "nombre": "uno"}]))
-        self.correr("clips", "prueba")
-        self.assertAlmostEqual(media.duracion(self.d / "clips" / "uno.mp4"), 4.3, delta=0.3)
+        self.assertIn("entre 20 y 60 s", self.correr("clips", "prueba", falla=True))
         self.assertIn("00:03", self.correr("tiempo", "prueba", "6"))
         salida = self.correr("estado", "prueba")
         self.assertIn("✓ render", salida)
@@ -80,6 +79,21 @@ class Comandos(unittest.TestCase):
         self.correr("ingesta", "prueba", video, "--forzar")
         self.assertFalse((self.d / "final.mp4").exists())
         self.assertEqual(len(list(self.d.glob("anterior-*/descartes.json"))), 1)
+
+    def test_clips_solo_con_banderazo(self):
+        video = self.tmp / "larga.mp4"
+        video_sintetico(video, 30)
+        self.correr("ingesta", "prueba", video)
+        (self.d / "clips.json").write_text(json.dumps([
+            {"inicio": 0, "fin": 25, "nombre": "uno", "estado": "propuesto"},
+            {"inicio": 2, "fin": 28, "nombre": "dos", "estado": "propuesto"}]))
+        self.assertIn("banderazo", self.correr("clips", "prueba", falla=True))
+        (self.d / "clips_estado.json").write_text(json.dumps({"dos": "aprobado"}))
+        self.correr("clips", "prueba")
+        self.assertFalse((self.d / "clips" / "uno.mp4").exists())
+        self.assertAlmostEqual(media.duracion(self.d / "clips" / "dos.mp4"), 26, delta=0.5)
+        # 1080x1920
+        self.assertIn("1080x1920", str(media.formato(self.d / "clips" / "dos.mp4")))
 
     def test_tres_secciones(self):
         secciones = [self.tmp / f"s{i}.mp4" for i in (1, 2, 3)]

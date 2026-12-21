@@ -2,3 +2,4 @@ faster-whisper
 av<17  # av 17+ rompe faster-whisper (metadata_errors)
 imageio-ffmpeg
 modal
+yt-dlp
